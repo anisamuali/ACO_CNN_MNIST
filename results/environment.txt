@@ -1,0 +1,9 @@
+Waktu mulai : 2026-12-06 10:19:07
+Python      : 3.11.9
+TensorFlow  : 2.22.0
+Keras       : 3.16.0
+NumPy/Pandas: 2.4.6 / 3.1.2
+OS          : Windows-10-10.0.26300-SP0
+CPU         : AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD (12 core logis)
+GPU         : tidak ada
+RAM         : 15.2 GiB

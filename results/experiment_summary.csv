@@ -1,0 +1,6 @@
+seed,final_val_accuracy,final_val_loss,final_loss_name,final_train_accuracy,final_train_loss,aco_search_time_s,final_training_time_s,valid_candidates,failed_candidates,best_H1,best_H2,best_H3,best_H4,best_H5,best_H6,best_H7,best_H8
+42,0.987500011920929,0.05466572567820549,categorical_crossentropy,1.0,0.0006119451718404889,22245.65,2602.48,100,0,256,512,0.1,0.4,16,softsign,sgd,categorical_crossentropy
+123,0.9889285564422607,0.00176997110247612,mean_squared_error,0.9997618794441223,7.273821393027902e-05,21333.46,2729.56,100,0,512,64,0.2,0.5,32,sigmoid,adamax,mean_squared_error
+2024,0.9889285564422607,0.010958625003695488,binary_crossentropy,1.0,5.143426460563205e-05,19659.71,4686.25,100,0,1024,64,0.3,0.1,32,gelu,adamax,binary_crossentropy
+mean,0.9884523749351501,,,,,,,,,,,,,,,,
+std,0.0008247705639402724,,,,,,,,,,,,,,,,

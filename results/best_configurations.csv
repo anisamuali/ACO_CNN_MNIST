@@ -1,0 +1,4 @@
+seed,best_H1,best_H2,best_H3,best_H4,best_H5,best_H6,best_H7,best_H8,best_validation_accuracy
+42,256,512,0.1,0.4,16,softsign,sgd,categorical_crossentropy,0.9863095283508301
+123,512,64,0.2,0.5,32,sigmoid,adamax,mean_squared_error,0.9872618913650513
+2024,1024,64,0.3,0.1,32,gelu,adamax,binary_crossentropy,0.989642858505249
