@@ -10,9 +10,16 @@ from pathlib import Path
 # ----------------------------------------------------------------- Path
 BASE_DIR = Path(__file__).resolve().parent
 DATASET_DIR = BASE_DIR / "dataset"
-RESULTS_DIR = BASE_DIR / "results"
-MODELS_DIR = BASE_DIR / "models"
-PLOTS_DIR = BASE_DIR / "plots"
+DEFAULT_ANTS = 20            # jumlah semut bawaan; dapat diganti dengan `python main.py --ants N`
+
+
+def dirs_for(n_ants, smoke=False):
+    """Folder hasil/model/grafik per kondisi jumlah semut, mis. results_ants10."""
+    tag = f"ants{n_ants}" + ("_smoke" if smoke else "")
+    return BASE_DIR / f"results_{tag}", BASE_DIR / f"models_{tag}", BASE_DIR / f"plots_{tag}"
+
+
+RESULTS_DIR, MODELS_DIR, PLOTS_DIR = dirs_for(DEFAULT_ANTS)
 
 # ----------------------------------------------------------------- Dataset
 IMAGE_SIZE = (28, 28)
@@ -24,7 +31,7 @@ MAX_IMAGES = None            # None = semua data (hanya diisi pada mode smoke-te
 
 # ----------------------------------------------------------------- Parameter ACO (Tabel 3.3)
 SEEDS = [42, 123, 2024]      # nilai seed tidak ditetapkan proposal; ini pilihan implementasi
-N_ANTS = 20
+N_ANTS = DEFAULT_ANTS        # satu-satunya parameter yang dibandingkan (10 vs 20); sisanya TETAP
 N_ITERATIONS = 5
 TAU0 = 1.0
 ALPHA = 1.0
@@ -63,17 +70,21 @@ FINAL_HISTORY_CSV = "final_training_history.csv"
 SUMMARY_CSV = "experiment_summary.csv"
 
 
-def enable_smoke_mode():
-    """HANYA untuk uji cepat pipeline. Hasilnya ditulis ke folder *_smoke dan
-    BUKAN hasil eksperimen penelitian."""
-    global SEEDS, N_ANTS, N_ITERATIONS, CANDIDATE_EPOCHS, FINAL_EPOCHS, MAX_IMAGES
+def configure(ants=None, smoke=False):
+    """Atur jumlah semut dan folder keluaran. Semua parameter lain TIDAK berubah.
+
+    smoke=True: HANYA uji cepat pipeline (hasil ke folder *_smoke, BUKAN hasil penelitian)."""
+    global N_ANTS, SEEDS, N_ITERATIONS, CANDIDATE_EPOCHS, FINAL_EPOCHS, MAX_IMAGES
     global RESULTS_DIR, MODELS_DIR, PLOTS_DIR
-    SEEDS = [42]
-    N_ANTS = 3
-    N_ITERATIONS = 2
-    CANDIDATE_EPOCHS = 1
-    FINAL_EPOCHS = 2
-    MAX_IMAGES = 3000
-    RESULTS_DIR = BASE_DIR / "results_smoke"
-    MODELS_DIR = BASE_DIR / "models_smoke"
-    PLOTS_DIR = BASE_DIR / "plots_smoke"
+    if ants is not None and ants < 1:
+        raise ValueError("--ants harus bilangan bulat >= 1")
+    if smoke:
+        SEEDS = [42]
+        N_ITERATIONS = 2
+        CANDIDATE_EPOCHS = 1
+        FINAL_EPOCHS = 2
+        MAX_IMAGES = 3000
+        N_ANTS = ants or 3
+    else:
+        N_ANTS = ants or DEFAULT_ANTS
+    RESULTS_DIR, MODELS_DIR, PLOTS_DIR = dirs_for(N_ANTS, smoke)

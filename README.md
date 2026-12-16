@@ -47,3 +47,27 @@ Tidak ada caching, jadi konfigurasi yang muncul ulang tetap dilatih ulang.
 - Kandidat dianggap gagal hanya karena error atau akurasi tidak finit (sesuai proposal). Loss NaN dengan akurasi finit tetap valid dan loss-nya dicatat apa adanya.
 - Hasil pada GPU tidak sepenuhnya deterministik walau seed sama.
 - Estimasi waktu: batch 16 pada 33.600 data = ~2.100 langkah/epoch, jadi satu kandidat bisa lama; total 303 pelatihan bisa berjam-jam di CPU.
+
+## Perbandingan 10 vs 20 semut
+Hanya jumlah semut yang berbeda; parameter lain, seed (42, 123, 2024), pembagian data, dan epoch sama.
+
+    # 1) Pindahkan hasil 20 semut yang sudah ada (sekali saja)
+    git mv results results_ants20
+    git mv plots plots_ants20
+    git mv models models_ants20          # (jika folder models berisi file yang dilacak git)
+
+    # 2) Jalankan 10 semut (150 kandidat + 3 pelatihan akhir = 153 proses)
+    python main.py --ants 10
+    python main.py --ants 10 --resume    # bila terhenti
+    python main.py --ants 10 --verify
+
+    # 3) Bandingkan
+    python compare.py                    # keluaran di comparison/
+
+Hasil tiap kondisi ada di results_ants<N>/, models_ants<N>/, plots_ants<N>/.
+Perbandingan: akurasi validasi epoch terakhir, fitness terbaik pencarian, konvergensi per iterasi, waktu, kandidat valid/gagal,
+dan selisih berpasangan per seed (seed yang sama). Waktu pencarian di compare.py dihitung seragam
+(jumlah waktu evaluasi kandidat) untuk semua kondisi.
+
+Keterbatasan yang perlu ditulis: anggaran evaluasi berbeda (50 vs 100 kandidat per seed), hanya 3 seed (deskriptif, bukan uji signifikansi),
+dan pada iterasi 1 kedua kondisi memakai pilihan semut yang sama untuk semut ke-1..10 karena seed sama.

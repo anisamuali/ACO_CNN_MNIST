@@ -3,5 +3,5 @@ __pycache__/
 dataset/trainingSet/
 dataset/testSet/
 *_smoke/
-results/backup_*/
-models/*.keras
+results*/backup_*/
+models*/*.keras

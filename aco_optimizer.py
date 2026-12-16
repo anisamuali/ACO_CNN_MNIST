@@ -64,7 +64,7 @@ class AntColonyOptimizer:
             for a in range(1, cfg.N_ANTS + 1):
                 indices = self.construct_solution(p)
                 hp = self.decode(indices)
-                ant = {"ant": a, "indices": indices, "hp": hp, **evaluate_fn(hp)}
+                ant = {"ant": a, "indices": indices, "hp": hp, **evaluate_fn(hp, it, a)}
                 ants.append(ant)
                 if on_candidate:
                     on_candidate(seed, it, ant)
@@ -89,7 +89,7 @@ class AntColonyOptimizer:
                     "best_ant": iter_best["ant"] if iter_best else np.nan,
                     "valid_candidates": len(valid),
                     "failed_candidates": len(ants) - len(valid),
-                    "execution_time": time.perf_counter() - t_iter,
+                    "execution_time": sum(x["execution_time"] for x in ants),
                 })
         best.update(valid_candidates=n_valid, failed_candidates=n_failed)
         return best
