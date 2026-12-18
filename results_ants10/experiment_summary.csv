@@ -1,0 +1,6 @@
+seed,final_val_accuracy,final_val_loss,final_loss_name,final_train_accuracy,final_train_loss,aco_search_time_s,final_training_time_s,valid_candidates,failed_candidates,best_H1,best_H2,best_H3,best_H4,best_H5,best_H6,best_H7,best_H8
+42,0.9891666769981384,0.9041791558265686,squared_hinge,0.999404788017273,0.9002819657325745,7573.8,1098.03,50,0,32,128,0.2,0.5,32,tanh,adamax,squared_hinge
+123,0.9901190400123596,0.01374790258705616,binary_crossentropy,1.0,1.1965955764026148e-06,9488.94,5230.68,50,0,1024,1024,0.2,0.2,16,tanh,rmsprop,binary_crossentropy
+2024,0.9894047379493713,0.04716651886701584,sparse_categorical_crossentropy,1.0,9.862348815659061e-05,9061.58,1783.76,50,0,2048,128,0.2,0.2,512,sigmoid,nadam,sparse_categorical_crossentropy
+mean,0.9895634849866232,,,,,,,,,,,,,,,,
+std,0.0004956301989298919,,,,,,,,,,,,,,,,

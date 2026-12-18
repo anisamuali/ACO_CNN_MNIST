@@ -1,0 +1,4 @@
+seed,best_H1,best_H2,best_H3,best_H4,best_H5,best_H6,best_H7,best_H8,best_validation_accuracy
+42,32,128,0.2,0.5,32,tanh,adamax,squared_hinge,0.9864285588264465
+123,1024,1024,0.2,0.2,16,tanh,rmsprop,binary_crossentropy,0.9869047403335571
+2024,2048,128,0.2,0.2,512,sigmoid,nadam,sparse_categorical_crossentropy,0.9858333468437195
